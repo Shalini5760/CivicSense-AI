@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authority Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🏢 Authority Dashboard</h1>
+<p>All submitted citizen complaints</p>
+
+{% if complaints %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Issue</th>
+        <th>Category</th>
+        <th>Department</th>
+        <th>Priority</th>
+        <th>Resolution Time</th>
+    </tr>
+
+    {% for c in complaints %}
+    <tr>
+        <td>{{ c[0] }}</td>
+        <td>{{ c[1] }}</td>
+        <td>{{ c[2] }}</td>
+        <td>{{ c[3] }}</td>
+        <td>{{ c[4] }}</td>
+        <td>{{ c[5] }} days</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No complaints found.</p>
+{% endif %}
+
+<br>
+<a href="/">⬅ Back to Home</a>
+
+</body>
+</html>

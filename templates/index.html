@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicSense AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>🏛️ CivicSense AI</h1>
+<p>AI-Powered Citizen Complaint Analyzer</p>
+
+<form method="POST">
+    <textarea name="complaint" rows="5" cols="50"
+        placeholder="Describe your problem here..." required></textarea>
+    
+
+    <br><br>
+    <button type="submit">Submit Complaint</button>
+</form>
+
+{% if result %}
+<hr>
+<h2>📄 Complaint Analysis</h2>
+<p><b>Category:</b> {{ result.category }}</p>
+<p><b>Department:</b> {{ result.department }}</p>
+<p><b>Priority:</b> {{ result.priority }}</p>
+<p><b>Issue:</b> {{ result.issue }}</p>
+<p><b>Expected Resolution:</b> {{ result.resolution_time }} days</p>
+{% endif %}
+
+<br>
+<a href="/dashboard">View Authority Dashboard</a> |
+<a href="/analytics">View Analytics</a>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Complaint Submitted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .card {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2e7d32;
+        }
+        p {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Complaint Submitted Successfully ✅</h2>
+
+    <p><strong>Issue:</strong> {{ issue }}</p>
+    <p><strong>Category:</strong> {{ category }}</p>
+    <p><strong>Department:</strong> {{ department }}</p>
+    <p><strong>Priority:</strong> {{ priority }}</p>
+    <p><strong>Estimated Resolution Time:</strong> {{ resolution_time }}</p>
+
+    <br>
+    <a href="/">➕ Submit another complaint</a>
+</div>
+
+</body>
+</html>

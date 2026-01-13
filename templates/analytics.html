@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CivicSense Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>📊 Complaint Analytics</h1>
+
+<div style="width: 400px;">
+    <h3>Complaints by Priority</h3>
+    <canvas id="priorityChart"></canvas>
+</div>
+
+<br>
+
+<div style="width: 400px;">
+    <h3>Complaints by Department</h3>
+    <canvas id="deptChart"></canvas>
+</div>
+
+<br>
+<a href="/">⬅ Back to Home</a>
+
+<script>
+    const priorityData = {
+        labels: {{ priority_data.keys() | list | safe }},
+        datasets: [{
+            label: 'Complaints',
+            data: {{ priority_data.values() | list | safe }},
+            backgroundColor: ['#ff4d4d', '#ffcc00', '#4CAF50']
+        }]
+    };
+
+    const deptData = {
+        labels: {{ dept_data.keys() | list | safe }},
+        datasets: [{
+            label: 'Complaints',
+            data: {{ dept_data.values() | list | safe }},
+            backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56']
+        }]
+    };
+
+    new Chart(document.getElementById('priorityChart'), {
+        type: 'bar',
+        data: priorityData
+    });
+
+    new Chart(document.getElementById('deptChart'), {
+        type: 'pie',
+        data: deptData
+    });
+</script>
+
+</body>
+</html>
