@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
-
+from flask import redirect
+from complaint_database import update_status_db
 from complaint_intake import clean_complaint_text
 from text_preprocessing import preprocess
 from complaint_classifier import classify
@@ -9,9 +10,18 @@ from ml_resolution_model import predict_days
 from complaint_database import init_db, save, fetch_all
 from analytics import get_analytics
 from notification_service import send_notification
+from flask import send_file
+from pdf_generator import generate_complaint_pdf
+from complaint_database import fetch_by_id
+import sqlite3
+from flask import Flask, render_template, request, redirect, send_file, session
 
 app = Flask(__name__)
+app.secret_key = "civicsense-secret"
 init_db()
+
+
+
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -25,6 +35,7 @@ def index():
         category, department = classify(words)
         priority = assign_priority(words)
         resolution_time = predict_days(priority)
+        
 
         formatted = format_complaint(
             issue,
@@ -66,6 +77,26 @@ def dashboard():
     complaints = fetch_all()
     return render_template("dashboard.html", complaints=complaints)
 
+@app.route("/update_status/<int:id>", methods=["POST"])
+def update_status(id):
+    status = request.form["status"]
+    update_status_db(id, status)
+    return redirect("/dashboard")
+
+@app.route("/download/<int:id>")
+def download_pdf(id):
+    complaint = fetch_by_id(id)
+    pdf = generate_complaint_pdf(complaint)
+    return send_file(pdf, as_attachment=True)
+
+@app.route("/map")
+def heatmap():
+    conn = sqlite3.connect("database.db")
+    c = conn.cursor()
+    c.execute("SELECT location FROM complaints")
+    locations = [i[0] for i in c.fetchall()]
+    conn.close()
+    return render_template("map.html", locations=locations)
 
 if __name__ == "__main__":
     app.run(debug=True)
