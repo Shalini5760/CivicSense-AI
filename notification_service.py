@@ -2,30 +2,55 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
-def send_notification(complaint):
-    """
-    Send complaint notification via email (demo-safe)
-    """
+def send_notification(complaint, user_email):
+    sender_email = "shalinie5760@gmail.com"
+    authority_email = "shalinie4235@gmail.com"
 
-    sender_email = "your_email@gmail.com"
-    receiver_email = "authority_email@gmail.com"
+    app_password = "xovrzqhjxihmtekk"  # NO SPACES
 
-    subject = f"New Civic Complaint - Priority {complaint.get('priority')}"
+    subject = f"New Civic Complaint - Priority {complaint['priority']}"
 
     body = f"""
-    New Complaint Received
+New Complaint Received
 
-    Category: {complaint.get('category')}
-    Department: {complaint.get('department')}
-    Priority: {complaint.get('priority')}
-    Issue: {complaint.get('issue')}
-    Expected Resolution: {complaint.get('resolution_time')} days
-    """
+Category: {complaint['category']}
+Department: {complaint['department']}
+Priority: {complaint['priority']}
+Issue: {complaint['issue']}
+Expected Resolution: {complaint['resolution_time']} days
+"""
 
-    # 🔴 DEMO MODE (no real email sent)
-    print("📧 EMAIL NOTIFICATION (SIMULATED)")
-    print("To:", receiver_email)
-    print("Subject:", subject)
-    print(body)
+    try:
+        # ---------- EMAIL TO AUTHORITY ----------
+        msg_auth = MIMEMultipart()
+        msg_auth["From"] = sender_email
+        msg_auth["To"] = authority_email
+        msg_auth["Subject"] = subject
+        msg_auth.attach(MIMEText(body, "plain"))
 
-    return True
+        server = smtplib.SMTP("smtp.gmail.com", 587)
+        server.starttls()
+        server.login(sender_email, app_password)
+        server.send_message(msg_auth)
+
+        # ---------- CONFIRMATION EMAIL TO USER ----------
+        if user_email:
+            msg_user = MIMEMultipart()
+            msg_user["From"] = sender_email
+            msg_user["To"] = user_email
+            msg_user["Subject"] = "Complaint Submitted Successfully"
+            msg_user.attach(
+                MIMEText(
+                    "Your complaint has been successfully sent to the concerned authority.\n\nThank you for using CivicSense AI.",
+                    "plain"
+                )
+            )
+            server.send_message(msg_user)
+
+        server.quit()
+        print("✅ Emails sent successfully")
+        return True
+
+    except Exception as e:
+        print("❌ Email sending failed:", e)
+        return False

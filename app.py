@@ -15,6 +15,10 @@ from pdf_generator import generate_complaint_pdf
 from complaint_database import fetch_by_id
 import sqlite3
 from flask import Flask, render_template, request, redirect, send_file, session
+from notification_service import send_notification
+
+
+
 
 app = Flask(__name__)
 app.secret_key = "civicsense-secret"
@@ -27,26 +31,28 @@ init_db()
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "POST":
-        text = clean_complaint_text(request.form["complaint"])
-        words = preprocess(text)
-
-        issue = text  # FIXED
+        issue = clean_complaint_text(request.form["complaint"])
+        words = preprocess(issue)
 
         category, department = classify(words)
         priority = assign_priority(words)
         resolution_time = predict_days(priority)
-        
 
-        formatted = format_complaint(
-            issue,
-            category,
-            department,
-            priority,
-            resolution_time
-        )
+        formatted = {
+            "issue": issue,
+            "category": category,
+            "department": department,
+            "priority": priority,
+            "resolution_time": resolution_time
+        }
 
+        user_email = request.form.get("user_email")
+
+        # ✅ Send email to authority + confirmation to user
+        email_status = send_notification(formatted, user_email)
+
+        # ✅ Save complaint
         save(formatted)
-        
 
         return render_template(
             "result.html",
@@ -54,11 +60,15 @@ def index():
             category=category,
             department=department,
             priority=priority,
-            resolution_time=resolution_time
+            resolution_time=resolution_time,
+            email_status=email_status
         )
 
     return render_template("index.html")
 
+        
+
+        
 @app.route("/analytics")
 def analytics():
     complaints = fetch_all()

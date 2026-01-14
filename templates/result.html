@@ -25,7 +25,7 @@
 <div class="card">
     <h2>Complaint Submitted Successfully ✅</h2>
 
-    <p><strong>Issue:</strong> {{ issue }}</p>
+    <p><b>Issue:</b> {{ issue }}</p>
     <p><strong>Category:</strong> {{ category }}</p>
     <p><strong>Department:</strong> {{ department }}</p>
     <p><strong>Priority:</strong> {{ priority }}</p>
@@ -34,6 +34,15 @@
     <br>
     <a href="/">➕ Submit another complaint</a>
 </div>
+{% if email_status %}
+<p style="color: green; font-weight: bold;">
+✔ Email sent to authority and confirmation sent to citizen
+</p>
+{% else %}
+<p style="color: red; font-weight: bold;">
+❌ Email sending failed
+</p>
+{% endif %}
 
 </body>
 </html>
