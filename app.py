@@ -109,4 +109,4 @@ def heatmap():
     return render_template("map.html", locations=locations)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
