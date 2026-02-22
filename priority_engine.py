@@ -1,8 +1,6 @@
-def assign_priority(text: str) -> str:
-    if "fire" in text or "accident" in text:
+def assign_priority(words):
+    if "danger" in words or "accident" in words or "children" in words:
         return "Critical"
-    if "garbage" in text or "sewage" in text:
+    if "dirty" in words or "garbage" in words:
         return "High"
-    if "not working" in text:
-        return "Medium"
-    return "Low"
+    return "Medium"

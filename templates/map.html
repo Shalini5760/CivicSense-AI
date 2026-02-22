@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Complaint Heatmap</title>
+  <link rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<body>
+
+<h2>📍 Complaint Heatmap</h2>
+<div id="map" style="height:500px;"></div>
+
+<script>
+var map = L.map('map').setView([20.5937, 78.9629], 5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png')
+.addTo(map);
+
+{% for loc in locations %}
+L.marker([20.5937,78.9629]).addTo(map)
+ .bindPopup("{{ loc }}");
+{% endfor %}
+</script>
+
+</body>
+</html>
